@@ -132,6 +132,12 @@ The code also contains other learner versions and grids used elsewhere in the pr
 example the landscape head); they are covered by the tests but are not part of the results
 reported here.
 
+## Notes
+
+Interactive demo pages for this project (training landscape, embedding space in 3D,
+result bars and more): [all embedding-landscape demos](https://hkarmazy.github.io/embedding-landscape-demos/)
+([source](https://github.com/hkarmazy/embedding-landscape-demos)).
+
 ## Provenance
 
 This repository starts a fresh history. How and when each result set was fixed before it ran
