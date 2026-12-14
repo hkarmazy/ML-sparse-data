@@ -1,0 +1,15 @@
+80 runs, 139 collapses -> runs_sparse/studyB_logit_shuffle/collapses.csv
+
+Collapses: validation accuracy falls 10 points or more below the run's best so far.
+  naming learner       condition  runs  with a  events  depth  epochs to   first  savings   gain  ended in
+                                       collapse          (pts)    recover   climb    ratio  (pts)  collapse
+     30% sg_logit_adjust_noholding uniform      20      19      67   14.7          9      43     0.31   +1.5         2
+     30% sg_logit_adjust_noholding zipf_sw      20       0       0      -          -       -        -      -         0
+      3% sg_logit_adjust_noholding uniform      20      20      70   14.3         15      32     0.52   +1.0         0
+      3% sg_logit_adjust_noholding zipf_sw      20       2       2   10.6          2       3     0.67  +23.4         0
+  Depth, epochs, ratio and gain are medians over the events of the cell (- = no event).
+  Savings ratio below 1: relearning was faster than first learning. Gain above 0: the run
+  came back higher, which only means something where learning had levelled off before.
+  Runs with a second collapse: 37. Second minus first depth, median +2.0 points (below 0 = the second was shallower).
+
+No picture: no runs of learner 'sg_logit_adjust_noholding' at 100% naming. Versions here: sg_logit_adjust_noholding

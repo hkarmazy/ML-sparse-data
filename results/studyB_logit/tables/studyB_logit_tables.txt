@@ -1,0 +1,52 @@
+Flagged runs (ended more than 10 points below their own best): 2 -> uniform_r030_sg_logit_adjust_noholding_s106, uniform_r030_sg_logit_adjust_noholding_s110
+80 runs -> runs_sparse/studyB_logit_shuffle/summary.csv
+
+1. Mean accuracy in % (n runs). Tests are new episodes made from test images.
+  naming learner       condition   n   ZipfSW test: rare  frequent   Uniform test: rare  frequent   alone: rare   inherited  correct
+     30% sg_logit_adjust_noholding uniform    20                67.3      73.9                 68.5      73.1          71.8         nan      nan
+     30% sg_logit_adjust_noholding zipf_sw    20                86.5      93.9                 36.5      50.3          57.8         nan      nan
+      3% sg_logit_adjust_noholding uniform    20                44.8      54.5                 47.2      54.4          53.7         nan      nan
+      3% sg_logit_adjust_noholding zipf_sw    20                65.9      87.5                 27.6      47.2          39.5         nan      nan
+
+2. Zipf-SW minus Uniform, paired by seed (accuracy in %, 95% CI)
+  30% sg_logit_adjust_noholding | zipfsw_rare   86.5 vs  67.3   diff +19.2 [+16.2, +22.2]   t(19) = 13.29, p = 0.0000, dz = 2.97
+  30% sg_logit_adjust_noholding | zipfsw_frequent  93.9 vs  73.9   diff +20.1 [+17.1, +23.0]   t(19) = 14.24, p = 0.0000, dz = 3.18
+  30% sg_logit_adjust_noholding | uniform_rare  36.5 vs  68.5   diff -32.0 [-34.9, -29.2]   t(19) = -23.53, p = 0.0000, dz = -5.26
+  30% sg_logit_adjust_noholding | isolated_rare  57.8 vs  71.8   diff -14.1 [-16.9, -11.2]   t(19) = -10.19, p = 0.0000, dz = -2.28
+  30% sg_logit_adjust_noholding | context_gain_rare  28.8 vs  -3.7   diff +32.5 [+30.5, +34.4]   t(19) = 35.66, p = 0.0000, dz = 7.97
+  3% sg_logit_adjust_noholding | zipfsw_rare    65.9 vs  44.8   diff +21.0 [+19.3, +22.8]   t(19) = 25.17, p = 0.0000, dz = 5.63
+  3% sg_logit_adjust_noholding | zipfsw_frequent  87.5 vs  54.5   diff +33.0 [+30.5, +35.5]   t(19) = 27.94, p = 0.0000, dz = 6.25
+  3% sg_logit_adjust_noholding | uniform_rare   27.6 vs  47.2   diff -19.6 [-20.9, -18.2]   t(19) = -30.43, p = 0.0000, dz = -6.80
+  3% sg_logit_adjust_noholding | isolated_rare  39.5 vs  53.7   diff -14.2 [-16.1, -12.2]   t(19) = -15.20, p = 0.0000, dz = -3.40
+  3% sg_logit_adjust_noholding | context_gain_rare  26.0 vs  -7.6   diff +33.6 [+31.3, +35.9]   t(19) = 30.35, p = 0.0000, dz = 6.79
+
+3. Full learner minus another version, paired by seed, same condition
+
+4. Validation accuracy in % during training (at 20, 40, 60, 80, 100% of the epochs)
+   If the last two numbers still differ by more than a point or two, train longer.
+     30% sg_logit_adjust_noholding uniform   all     61.1   67.3   70.9   70.1   69.1
+     30% sg_logit_adjust_noholding uniform   rare    58.9   66.3   69.3   68.5   67.4
+     30% sg_logit_adjust_noholding zipf_sw   all     85.6   89.5   89.8   89.9   89.8
+     30% sg_logit_adjust_noholding zipf_sw   rare    79.2   85.6   85.9   86.0   85.8
+      3% sg_logit_adjust_noholding uniform   all     47.3   48.4   49.2   49.0   49.1
+      3% sg_logit_adjust_noholding uniform   rare    44.9   46.0   46.4   46.3   46.5
+      3% sg_logit_adjust_noholding zipf_sw   all     72.5   74.6   75.6   76.0   76.3
+      3% sg_logit_adjust_noholding zipf_sw   rare    59.6   62.8   64.0   65.0   65.5
+
+5. In context versus alone, accuracy in % (every object counts equally)
+   Alone = each test image by itself. In context = inside Zipf + small-world episodes.
+  naming learner       condition   n   rare: alone  in context   gain   frequent: alone  in context   gain   rare, image only
+     30% sg_logit_adjust_noholding uniform    20          71.8        68.1   -3.7              75.9        72.4   -3.5               71.8
+     30% sg_logit_adjust_noholding zipf_sw    20          57.8        86.5  +28.8              76.2        93.1  +16.9               57.8
+      3% sg_logit_adjust_noholding uniform    20          53.7        46.0   -7.6              60.8        52.4   -8.3               53.7
+      3% sg_logit_adjust_noholding zipf_sw    20          39.5        65.5  +26.0              67.6        85.5  +17.9               39.5
+
+6. Depth, measured on single test images (the same number per object)
+   Lean: % of all answers that name a frequent object. With no lean it is the fair share.
+   Tighter: rank correlation of an object's spread with its place in the list;
+   above 0 means frequent objects sit in tighter clusters than rare ones.
+  naming learner       condition   n    lean  lean, image only  (fair)   tighter: output space  image-alone space
+     30% sg_logit_adjust_noholding uniform    20    28.1              28.1    28.1                   -0.02              -0.07
+     30% sg_logit_adjust_noholding zipf_sw    20    32.8              32.8    28.1                    0.10              -0.16
+      3% sg_logit_adjust_noholding uniform    20    29.7              29.7    28.1                   -0.05              -0.01
+      3% sg_logit_adjust_noholding zipf_sw    20    35.8              35.8    28.1                    0.09              -0.14

@@ -1,0 +1,51 @@
+Source: summary.csv of runs_sparse/studyB, runs_sparse/logit_shuffle, runs_sparse/studyB_logit_shuffle.
+Seeds 100-119 (n = 20). Main = today's learner, original graph; logit_sg = logit_adjust, shuffled graph.
+
+=== naming 100%
+  zipf_sw training
+    rare in context      main   88.9   logit_sg   91.7   logit_sg - main +2.8 [+2.3, +3.3]
+    rare alone           main   66.4   logit_sg   68.5   logit_sg - main +2.2 [+0.6, +3.7]
+    context gain, rare   main   22.5   logit_sg   23.2   logit_sg - main +0.7 [-0.9, +2.3]
+    frequent in context  main   91.6   logit_sg   94.0   logit_sg - main +2.4 [+1.6, +3.2]
+    lean                 main   34.4   logit_sg   29.5   logit_sg - main -4.9 [-5.8, -4.1]
+  uniform training
+    rare in context      main   76.3   logit_sg   76.3   logit_sg - main +0.0 [-0.3, +0.3]
+    rare alone           main   76.1   logit_sg   76.1   logit_sg - main +0.1 [-0.3, +0.4]
+    context gain, rare   main    0.2   logit_sg    0.2   logit_sg - main -0.1 [-0.5, +0.4]
+    frequent in context  main   79.7   logit_sg   79.7   logit_sg - main -0.0 [-0.4, +0.4]
+    lean                 main   28.5   logit_sg   28.2   logit_sg - main -0.3 [-0.7, +0.0]
+  context gain for rare objects, Zipf-SW minus Uniform, main: +22.3 [+20.8, +23.8]
+  context gain for rare objects, Zipf-SW minus Uniform, logit_sg: +23.0 [+21.7, +24.2]
+
+=== naming 30%
+  zipf_sw training
+    rare in context      main   83.2   logit_sg   86.5   logit_sg - main +3.3 [+2.4, +4.3]
+    rare alone           main   55.3   logit_sg   57.8   logit_sg - main +2.5 [+0.2, +4.7]
+    context gain, rare   main   27.9   logit_sg   28.8   logit_sg - main +0.9 [-1.4, +3.2]
+    frequent in context  main   90.1   logit_sg   93.1   logit_sg - main +3.0 [+1.9, +4.0]
+    lean                 main   37.9   logit_sg   32.8   logit_sg - main -5.0 [-6.5, -3.6]
+  uniform training
+    rare in context      main   70.1   logit_sg   68.1   logit_sg - main -2.0 [-4.8, +0.9]
+    rare alone           main   72.9   logit_sg   71.8   logit_sg - main -1.1 [-3.3, +1.1]
+    context gain, rare   main   -2.8   logit_sg   -3.7   logit_sg - main -0.9 [-2.0, +0.2]
+    frequent in context  main   74.5   logit_sg   72.4   logit_sg - main -2.1 [-5.1, +0.9]
+    lean                 main   28.7   logit_sg   28.1   logit_sg - main -0.7 [-1.3, -0.0]
+  context gain for rare objects, Zipf-SW minus Uniform, main: +30.7 [+28.9, +32.4]
+  context gain for rare objects, Zipf-SW minus Uniform, logit_sg: +32.5 [+30.5, +34.4]
+
+=== naming 3%
+  zipf_sw training
+    rare in context      main   59.1   logit_sg   65.5   logit_sg - main +6.4 [+3.7, +9.1]
+    rare alone           main   37.2   logit_sg   39.5   logit_sg - main +2.3 [-0.2, +4.7]
+    context gain, rare   main   21.9   logit_sg   26.0   logit_sg - main +4.1 [+1.0, +7.3]
+    frequent in context  main   80.1   logit_sg   85.5   logit_sg - main +5.4 [+3.5, +7.2]
+    lean                 main   40.2   logit_sg   35.8   logit_sg - main -4.4 [-7.3, -1.4]
+  uniform training
+    rare in context      main   45.0   logit_sg   46.0   logit_sg - main +1.0 [-1.3, +3.4]
+    rare alone           main   53.7   logit_sg   53.7   logit_sg - main -0.0 [-2.5, +2.4]
+    context gain, rare   main   -8.7   logit_sg   -7.6   logit_sg - main +1.1 [-0.4, +2.6]
+    frequent in context  main   50.7   logit_sg   52.4   logit_sg - main +1.7 [-2.0, +5.4]
+    lean                 main   29.5   logit_sg   29.7   logit_sg - main +0.2 [-1.5, +1.9]
+  context gain for rare objects, Zipf-SW minus Uniform, main: +30.6 [+28.1, +33.0]
+  context gain for rare objects, Zipf-SW minus Uniform, logit_sg: +33.6 [+31.3, +35.9]
+

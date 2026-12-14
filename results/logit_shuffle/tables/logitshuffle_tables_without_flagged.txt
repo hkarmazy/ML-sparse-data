@@ -1,0 +1,48 @@
+Flagged runs (ended more than 10 points below their own best): 0
+The tables below leave the flagged runs out.
+80 runs -> runs_sparse/logit_shuffle/summary.csv
+
+1. Mean accuracy in % (n runs). Tests are new episodes made from test images.
+  naming learner       condition   n   ZipfSW test: rare  frequent   Uniform test: rare  frequent   alone: rare   inherited  correct
+    100% sg_logit_adjust uniform    20                75.9      81.1                 76.6      80.0          76.1         nan      nan
+    100% sg_logit_adjust zipf       20                74.5      82.9                 75.0      81.4          74.1         nan      nan
+    100% sg_logit_adjust sw         20                91.5      93.9                 45.2      52.8          74.7         nan      nan
+    100% sg_logit_adjust zipf_sw    20                91.5      94.4                 41.3      49.0          68.5         nan      nan
+
+2. Zipf-SW minus Uniform, paired by seed (accuracy in %, 95% CI)
+  100% sg_logit_adjust | zipfsw_rare            91.5 vs  75.9   diff +15.7 [+15.2, +16.2]   t(19) = 66.61, p = 0.0000, dz = 14.89
+  100% sg_logit_adjust | zipfsw_frequent        94.4 vs  81.1   diff +13.3 [+12.8, +13.8]   t(19) = 54.41, p = 0.0000, dz = 12.17
+  100% sg_logit_adjust | uniform_rare           41.3 vs  76.6   diff -35.2 [-36.8, -33.7]   t(19) = -47.75, p = 0.0000, dz = -10.68
+  100% sg_logit_adjust | isolated_rare          68.5 vs  76.1   diff  -7.6 [ -8.7,  -6.5]   t(19) = -14.65, p = 0.0000, dz = -3.28
+  100% sg_logit_adjust | context_gain_rare      23.2 vs   0.2   diff +23.0 [+21.7, +24.2]   t(19) = 38.35, p = 0.0000, dz = 8.58
+
+3. Full learner minus another version, paired by seed, same condition
+
+4. Validation accuracy in % during training (at 20, 40, 60, 80, 100% of the epochs)
+   If the last two numbers still differ by more than a point or two, train longer.
+    100% sg_logit_adjust uniform   all     75.8   77.8   77.0   76.7   76.8
+    100% sg_logit_adjust uniform   rare    74.7   76.7   75.8   75.5   75.5
+    100% sg_logit_adjust zipf      all     76.1   78.2   78.0   78.0   78.0
+    100% sg_logit_adjust zipf      rare    71.4   74.5   73.8   73.7   73.6
+    100% sg_logit_adjust sw        all     89.2   91.7   91.9   92.0   91.9
+    100% sg_logit_adjust sw        rare    88.3   91.1   91.3   91.4   91.3
+    100% sg_logit_adjust zipf_sw   all     87.0   91.7   92.4   92.6   92.6
+    100% sg_logit_adjust zipf_sw   rare    83.5   90.0   90.9   90.9   91.0
+
+5. In context versus alone, accuracy in % (every object counts equally)
+   Alone = each test image by itself. In context = inside Zipf + small-world episodes.
+  naming learner       condition   n   rare: alone  in context   gain   frequent: alone  in context   gain   rare, image only
+    100% sg_logit_adjust uniform    20          76.1        76.3   +0.2              79.6        79.7   +0.1               76.1
+    100% sg_logit_adjust zipf       20          74.1        74.7   +0.6              81.1        81.0   -0.0               74.1
+    100% sg_logit_adjust sw         20          74.7        91.8  +17.1              76.9        93.5  +16.6               74.7
+    100% sg_logit_adjust zipf_sw    20          68.5        91.7  +23.2              77.7        94.0  +16.3               68.5
+
+6. Depth, measured on single test images (the same number per object)
+   Lean: % of all answers that name a frequent object. With no lean it is the fair share.
+   Tighter: rank correlation of an object's spread with its place in the list;
+   above 0 means frequent objects sit in tighter clusters than rare ones.
+  naming learner       condition   n    lean  lean, image only  (fair)   tighter: output space  image-alone space
+    100% sg_logit_adjust uniform    20    28.2              28.2    28.1                   -0.04              -0.12
+    100% sg_logit_adjust zipf       20    28.5              28.5    28.1                    0.03              -0.21
+    100% sg_logit_adjust sw         20    28.5              28.5    28.1                    0.11              -0.08
+    100% sg_logit_adjust zipf_sw    20    29.5              29.5    28.1                    0.13              -0.04

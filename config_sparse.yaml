@@ -1,0 +1,60 @@
+# Sparse, delayed naming: one identical learner in every condition.
+# Read by training/sparse_trainer.py. Command-line options override these values.
+# config.yaml (ICDL) is not used by the new scripts and is left as it is.
+
+data:
+  n_classes:    32
+  episode_len:  180        # 15 minutes at one image every 5 seconds (12 images a minute)
+  zipf_alpha:   1.8        # frequency of rank k is proportional to k^(-1/1.8)
+  sw_beta:      0.15
+  n_train_episodes:  200
+  n_val_episodes:    100   # built from held-out TRAINING images, never from test images
+  n_test_episodes:   500
+  feature_cache_dir: "data/cifar_cache"
+  images_per_class:  500   # CIFAR-100 training images per class (6 feature versions each)
+  val_images:        50    # of those 500, kept out of training for validation
+
+naming:
+  rate: 0.10               # share of tokens that are named. 0.30 toy play, 0.10 main, 0.03 strict
+  rule: handling           # handling: names follow handling (toy play). equal: same for every object
+
+model:
+  embed_dim:  64
+  hidden_dim: 256
+  feature_dim: 512
+  projection_hidden: 128
+  context_window: 2
+  prior_mode: none         # none: no explicit prior (the network learns the order by itself)
+                           # input: the prior is 32 extra inputs (ICDL). bayes: evidence times prior
+  prior_floor: 0.1         # bayes only: share of a flat prior mixed in, so no object is ever ruled out
+
+training:
+  epochs:     300          # fixed for every run. Decided in the settings runs (step 6)
+  batch_size: 64
+  lr:         0.001
+  eval_every: 1            # validation and a metrics.csv row every epoch, so collapses are visible
+
+loss:                      # same values as the ICDL config
+  lambda1:        0.4      # weight of the ICDL depth term. Used only with compensation: pull
+  lambda2:        0.3      # attraction between linked objects
+  alpha_loss:     1.8
+  beta_surprise:  1.5
+  ema_decay:      0.95
+  edge_threshold: 0.02     # objects are linked if they follow each other this much above chance
+  space: output            # output: the terms act where they did in ICDL. item: on emb (see guide)
+  compensation: none       # none: nothing makes up for rarity (statistics as anchor)
+                           # pull: ICDL depth term | weight: rare names count more | logit: logit adjustment
+
+holding:
+  method: prototype        # prototype | anchors | classifier | off
+  mode: both               # both | backward | forward
+  threshold: 0.9           # a held token inherits a name only at this posterior or above
+  context_power: 1.0       # 1 = use the sequence when assigning held tokens, 0 = images only
+  consolidate_every: 2     # epochs between consolidations
+  warmup: 10               # epochs of training on named tokens only before the first one
+  inherit_weight: 0.5      # loss weight of an inherited token (a named token has 1)
+  calibration_share: 0.15  # share of names set aside to check how far similarity can be trusted
+  classifier_threshold: 0.95   # only for method: classifier
+
+evaluation:
+  rare_rank_threshold: 9   # frequent = objects 0-8 (ranks 1-9, half of all Zipf tokens), rare = 9-31

@@ -1,0 +1,10 @@
+# Versions used for the reported results (Python 3.15.2, CPU).
+torch==2.15.0
+numpy==2.5.5
+scipy==1.18.1
+networkx==3.7
+pyyaml==6.0.3
+matplotlib==3.11.2
+pytest==9.2.0
+# Only needed to make the CIFAR-100 features (python -m data.cifar_features):
+# pip install torchvision

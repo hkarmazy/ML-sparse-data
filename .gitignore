@@ -1,0 +1,8 @@
+runs_sparse/
+data/cifar_cache/
+data/fake_cache/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+logs/

@@ -1,0 +1,35 @@
+Source: summary.csv of runs_sparse/main (full, logit_adjust), runs_sparse/graph_shuffle, runs_sparse/logit_shuffle;
+Zipf-SW training, every token named, seeds 100-119 (n = 20). Means; paired differences with 95% CI.
+
+measure                  A full·original   B full·shuffled  C logit·original  D logit·shuffled
+rare in context                     88.9              86.9              90.0              91.7
+frequent in context                 91.6              93.6              91.4              94.0
+rare alone                          66.4              62.0              68.7              68.5
+rare, random order                  40.4              35.8              44.8              41.3
+context gain, rare                  22.5              24.9              21.2              23.2
+lean                                34.4              35.3              30.3              29.5
+
+D logit·shuffled minus C logit·original (graph, logit_adjust):
+   rare in context +1.7 [+1.2, +2.3]
+   frequent in context +2.6 [+1.9, +3.3]
+   rare alone -0.2 [-2.1, +1.7]
+   rare, random order -3.4 [-5.3, -1.5]
+   context gain, rare +1.9 [-0.1, +3.9]
+B full·shuffled minus A full·original (graph, today's learner):
+   rare in context -2.0 [-8.6, +4.6]
+   frequent in context +2.0 [-0.3, +4.4]
+   rare alone -4.4 [-9.4, +0.6]
+   rare, random order -4.6 [-8.3, -0.9]
+   context gain, rare +2.4 [-0.3, +5.1]
+C logit·original minus A full·original (learner, original graph):
+   rare in context +1.1 [+0.8, +1.4]
+   frequent in context -0.2 [-0.5, +0.1]
+   rare alone +2.4 [+1.4, +3.3]
+   rare, random order +4.4 [+3.5, +5.2]
+   context gain, rare -1.3 [-2.3, -0.2]
+D logit·shuffled minus B full·shuffled (learner, shuffled graph):
+   rare in context +4.8 [-1.9, +11.5]
+   frequent in context +0.4 [-1.9, +2.6]
+   rare alone +6.5 [+1.5, +11.5]
+   rare, random order +5.6 [+2.8, +8.3]
+   context gain, rare -1.7 [-3.8, +0.3]
